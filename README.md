@@ -74,6 +74,10 @@ Docs/CHART_FORMAT.md  커스텀 곡/채보 작성법
 - [ ] 스토어 준비: 아이콘, 스크린샷, 개인정보처리방침, Google Play 비공개 테스트
 - [ ] 여러 기기 테스트: 저사양 안드로이드, 블루투스 이어폰 환경
 
+## 멀티 라이브 (live/)
+
+`live/` 폴더는 웹 버전에 실시간 멀티플레이를 붙인 배포용 패키지입니다. Node.js 서버(`server.js`)가 게임과 멀티 방(WebSocket)을 함께 제공합니다. 실행과 배포 방법은 [live/README.md](live/README.md)를 참고하세요.
+
 ## 웹 버전
 
 `web/` 폴더에는 Unity 버전과 같은 게임을 HTML + JavaScript로 만든 버전이 있습니다. 컴퓨터 없이 폰만으로 테스트할 수 있습니다.

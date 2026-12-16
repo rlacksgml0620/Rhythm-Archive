@@ -34,3 +34,5 @@ Thumbs.db
 
 # Imported (licensed) audio is not committed
 web/audio/*.mp3
+live/public/audio/*.mp3
+live/node_modules/
