@@ -4153,7 +4153,11 @@ const live = (() => {
       if (!hosted()) return reject(new Error("not hosted"));
       const sock = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/live");
       const timer = setTimeout(() => { sock.close(); reject(new Error("timeout")); }, 7000);
-      sock.onopen = () => { clearTimeout(timer); ws = sock; send({ type: "hello", name: nick() }); syncClock(); resolve(); };
+      sock.onopen = () => {
+        clearTimeout(timer); ws = sock; send({ type: "hello", name: nick() }); syncClock(); resolve();
+        // keep-alive: free hosts (e.g. Render) sleep after 15 quiet minutes; this also refreshes the clock sync
+        const keep = setInterval(() => { if (ws === sock && sock.readyState === 1) send({ type: "ping", t: Date.now() }); else clearInterval(keep); }, 60000);
+      };
       sock.onerror = () => { clearTimeout(timer); reject(new Error("connect")); };
       sock.onclose = () => { if (ws === sock) { ws = null; if (room) { room = null; disconnected(); } } };
       sock.onmessage = (ev) => { let m; try { m = JSON.parse(ev.data); } catch { return; } handle(m); };

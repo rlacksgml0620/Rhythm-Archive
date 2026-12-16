@@ -25,20 +25,27 @@ npm start
   - 방화벽이 3000번 포트를 막으면 허용해 주세요.
 - 포트를 바꾸려면 `PORT=8080 npm start` 처럼 실행합니다.
 
-## 2. 웹에 올리기 (Render 무료 플랜 예시)
+## 2. 웹에 올리기 (Render 무료 플랜)
 
-1. 이 폴더를 GitHub 저장소로 올립니다 (또는 Render에 직접 연결).
-2. https://render.com → **New → Web Service** → 저장소 선택
-3. 설정
-   - Runtime: **Node**
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-   - Instance Type: Free
+Render는 **Git 저장소에서만** 배포할 수 있습니다 (zip 직접 업로드는 안 됨).
+
+**A. 이 zip으로 새 저장소를 만드는 경우**
+1. GitHub에서 새 저장소를 만들고, zip을 푼 폴더 내용을 그대로 올립니다 (`server.js`가 저장소 맨 위에 오게).
+2. https://render.com → **New → Web Service** → 그 저장소 선택
+3. 설정: Language **Node** · Build Command `npm install` · Start Command `npm start` · Instance Type **Free**
 4. 배포가 끝나면 나오는 `https://<이름>.onrender.com` 주소를 친구들에게 공유합니다.
 
-> 무료 플랜은 한동안 접속이 없으면 잠들어서, 첫 접속에 30~60초가 걸릴 수 있습니다.
-> Railway, Fly.io 등 WebSocket을 지원하는 다른 Node 호스팅에서도 같은 방법으로 동작합니다.
-> GitHub Pages, Netlify 같은 **정적 호스팅에는 서버가 없어서 멀티가 동작하지 않습니다** (싱글 플레이만 가능).
+**B. 원본 저장소(Rhythm-Archive)에서 바로 배포하는 경우**
+- 위와 같고, 설정에서 **Root Directory** 를 `live` 로 지정합니다.
+
+**무료 플랜에서 알아둘 점**
+- 15분 동안 접속이 없으면 서버가 잠듭니다. 다음 접속 때 깨어나는 데 **약 1분** 걸립니다 (그동안 로딩 화면).
+  방에 있는 동안에는 게임이 1분마다 신호를 보내서 잠들지 않습니다.
+- 서버가 재시작되면 열려 있던 방은 사라집니다. 방을 다시 만들면 됩니다 (기록·업적은 각자 기기에 있어서 그대로).
+- 월 750시간 무료입니다. 항상 켜 두려면 유료 플랜이 필요합니다.
+- Railway, Fly.io 등 WebSocket을 지원하는 다른 Node 호스팅에서도 같은 방법으로 동작합니다.
+- GitHub Pages, Netlify 같은 **정적 호스팅에는 서버가 없어서 멀티가 동작하지 않습니다** (싱글 플레이만 가능).
+- 가져온 곡 MP3는 저장소에 올려야 Render에서도 나옵니다 (아래 4번 참고). 안 올리면 그 곡만 숨겨집니다.
 
 ## 3. 멀티 라이브 하는 법
 
